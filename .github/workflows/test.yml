@@ -1,0 +1,14 @@
+name: test
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@<current-sha> # vX.Y.Z
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@v4
+      - run: |
+          curl -s https://api.github.com > /dev/null
+          npm view left-pad version
